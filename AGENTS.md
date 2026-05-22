@@ -22,6 +22,7 @@ App de escritorio (Tauri 2.0 + React + TypeScript) estilo Free Download Manager 
 - [x] Gestor de descargas con aria2c (RPC, health-check, pausa/reanudar/cancelar)
 - [x] Panel de descargas con progreso, velocidad, errores visibles
 - [x] 6 tests unitarios de BD que pasan
+- [x] Repo público en GitHub: https://github.com/interliminalCoder/ultimate_packager
 
 ### Pendiente para próximas sesiones
 - [ ] Pipeline de datos en Python (scraper de Internet Archive + No-Intro + Redump)

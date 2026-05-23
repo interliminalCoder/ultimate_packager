@@ -1,5 +1,9 @@
+use md5::{Md5, Digest};
 use serde::{Deserialize, Serialize};
+use sha1::Sha1;
+use sha2::Sha256;
 use std::collections::HashMap;
+use std::io::Read;
 use std::process::{Child, Command, Stdio};
 use std::sync::Mutex;
 use std::time::{Duration, SystemTime, UNIX_EPOCH};
@@ -349,6 +353,50 @@ impl Aria2Process {
         }
         self.child = None;
     }
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct IntegrityResult {
+    pub md5: String,
+    pub sha1: String,
+    pub sha256: String,
+    pub file_exists: bool,
+    pub matches_expected: Option<bool>,
+}
+
+pub fn verify_file_integrity(path: &str, expected_md5: Option<&str>) -> Result<IntegrityResult, String> {
+    let mut file = std::fs::File::open(path).map_err(|e| format!("No se pudo abrir el archivo: {}", e))?;
+
+    let mut md5_hasher = Md5::new();
+    let mut sha1_hasher = Sha1::new();
+    let mut sha256_hasher = Sha256::new();
+
+    let mut buffer = [0u8; 65536];
+    loop {
+        let bytes_read = file.read(&mut buffer).map_err(|e| format!("Error leyendo archivo: {}", e))?;
+        if bytes_read == 0 {
+            break;
+        }
+        md5_hasher.update(&buffer[..bytes_read]);
+        sha1_hasher.update(&buffer[..bytes_read]);
+        sha256_hasher.update(&buffer[..bytes_read]);
+    }
+
+    let md5 = hex::encode(md5_hasher.finalize());
+    let sha1 = hex::encode(sha1_hasher.finalize());
+    let sha256 = hex::encode(sha256_hasher.finalize());
+
+    let matches_expected = expected_md5.map(|expected| {
+        md5.eq_ignore_ascii_case(expected)
+    });
+
+    Ok(IntegrityResult {
+        md5,
+        sha1,
+        sha256,
+        file_exists: true,
+        matches_expected,
+    })
 }
 
 impl Drop for Aria2Process {

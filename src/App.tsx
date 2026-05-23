@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback, useRef } from 'react'
 import { invoke } from '@tauri-apps/api/core'
-import type { Plataforma, Juego, Rom, Fuente, DownloadInfo, Imagen, Aria2Status } from './types'
+import type { Plataforma, Juego, Rom, Fuente, DownloadInfo, Imagen, Aria2Status, IntegrityResult } from './types'
 
 function formatBytes(bytes: number): string {
   const units = ['B', 'KB', 'MB', 'GB', 'TB']
@@ -20,12 +20,14 @@ function App() {
   const [search, setSearch] = useState('')
   const [selectedGame, setSelectedGame] = useState<number | null>(null)
   const [gameDetail, setGameDetail] = useState<[Juego, Rom[]] | null>(null)
-  const [fuentes, setFuentes] = useState<Fuente[]>([])
+  const [fuentesPorRom, setFuentesPorRom] = useState<Record<number, Fuente[]>>({})
   const [imagenes, setImagenes] = useState<Imagen[]>([])
   const [downloads, setDownloads] = useState<DownloadInfo[]>([])
   const [showDownloads, setShowDownloads] = useState(false)
   const [aria2Status, setAria2Status] = useState<Aria2Status | null>(null)
   const [downloadError, setDownloadError] = useState('')
+  const [integrityResults, setIntegrityResults] = useState<Record<string, IntegrityResult>>({})
+  const [verifying, setVerifying] = useState<Record<string, boolean>>({})
   const pollRef = useRef<ReturnType<typeof setInterval> | null>(null)
   const aria2PollRef = useRef<ReturnType<typeof setInterval> | null>(null)
   const searchTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
@@ -102,17 +104,21 @@ function App() {
     setGameDetail(detail)
     setDownloadError('')
 
-    if (detail[1].length > 0) {
-      const [sources, imgs] = await Promise.all([
-        invoke<Fuente[]>('get_fuentes', { romId: detail[1][0].id }),
-        invoke<Imagen[]>('get_imagenes', { juegoId: id }),
-      ])
-      setFuentes(sources)
-      setImagenes(imgs)
-    } else {
-      setFuentes([])
-      setImagenes([])
+    const [fuentesResults, imgs] = await Promise.all([
+      Promise.all(
+        detail[1].map(rom =>
+          invoke<Fuente[]>('get_fuentes', { romId: rom.id })
+            .then(f => ({ romId: rom.id, fuentes: f }))
+        )
+      ),
+      invoke<Imagen[]>('get_imagenes', { juegoId: id }),
+    ])
+    const map: Record<number, Fuente[]> = {}
+    for (const r of fuentesResults) {
+      map[r.romId] = r.fuentes
     }
+    setFuentesPorRom(map)
+    setImagenes(imgs)
   }
 
   const handleSelectPlatform = (id: number | null) => {
@@ -149,6 +155,24 @@ function App() {
       await invoke('cancel_download', { gid })
       setDownloads((prev) => prev.filter((d) => d.gid !== gid))
     } catch {}
+  }
+
+  const handleVerify = async (gid: string, filename: string, expectedMd5?: string) => {
+    setVerifying((prev) => ({ ...prev, [gid]: true }))
+    try {
+      const result = await invoke<IntegrityResult>('verify_integrity', {
+        path: filename,
+        expectedMd5: expectedMd5 || null,
+      })
+      setIntegrityResults((prev) => ({ ...prev, [gid]: result }))
+    } catch (e) {
+      setIntegrityResults((prev) => ({
+        ...prev,
+        [gid]: { md5: '', sha1: '', sha256: '', file_exists: false, matches_expected: null } as IntegrityResult,
+      }))
+    } finally {
+      setVerifying((prev) => ({ ...prev, [gid]: false }))
+    }
   }
 
   const statusIcon = aria2Status?.running
@@ -233,6 +257,16 @@ function App() {
               )}
 
               <div className="detail-header">
+                {gameDetail[0].portada_url && (
+                  <img
+                    src={gameDetail[0].portada_url}
+                    alt={gameDetail[0].titulo}
+                    className="detail-cover"
+                    onError={(e) => {
+                      (e.target as HTMLImageElement).style.display = 'none'
+                    }}
+                  />
+                )}
                 <div>
                   <h2>{gameDetail[0].titulo}</h2>
                   <div className="detail-meta">
@@ -251,6 +285,22 @@ function App() {
                 <div className="error-banner">{downloadError}</div>
               )}
 
+              <div className="detail-actions">
+                {aria2Status?.running && gameDetail[1].length > 0 && (() => {
+                  const firstRom = gameDetail[1][0]
+                  const bestSource = (fuentesPorRom[firstRom.id] ?? []).find(f => f.calidad === 'verified')
+                    ?? (fuentesPorRom[firstRom.id] ?? [])[0]
+                  return bestSource ? (
+                    <button
+                      className="download-btn-lg"
+                      onClick={() => handleDownload(bestSource.url, firstRom.nombre_archivo)}
+                    >
+                      ⬇ DESCARGAR
+                    </button>
+                  ) : null
+                })()}
+              </div>
+
               <h3>ROMs disponibles</h3>
               <div className="roms-list">
                 {gameDetail[1].map((rom) => (
@@ -263,9 +313,9 @@ function App() {
                     </div>
                     <div className="sources-section">
                       <span className="sources-label">
-                        Fuentes ({fuentes.length}):
+                        Fuentes ({fuentesPorRom[rom.id]?.length ?? 0}):
                       </span>
-                      {fuentes.map((f) => (
+                      {(fuentesPorRom[rom.id] ?? []).map((f) => (
                         <div key={f.id} className="source-item">
                           <span className={`source-quality ${f.calidad}`}>{f.calidad}</span>
                           <span className="source-url" title={f.url}>{f.url.slice(0, 45)}...</span>
@@ -314,6 +364,25 @@ function App() {
                     className="game-card"
                     onClick={() => handleSelectGame(j.id)}
                   >
+                    {j.portada_url ? (
+                      <img
+                        src={j.portada_url}
+                        alt={j.titulo}
+                        className="game-card-cover"
+                        onError={(e) => {
+                          const target = e.target as HTMLImageElement
+                          target.style.display = 'none'
+                          const placeholder = target.nextElementSibling
+                          if (placeholder) (placeholder as HTMLElement).style.display = 'flex'
+                        }}
+                      />
+                    ) : null}
+                    <div
+                      className="game-card-cover-placeholder"
+                      style={{ display: j.portada_url ? 'none' : 'flex' }}
+                    >
+                      🎮
+                    </div>
                     <div className="game-card-header">
                       <span className="platform-tag">{j.plataforma_nombre_corto}</span>
                       <span className="region-tag">{j.region}</span>
@@ -373,6 +442,25 @@ function App() {
                   )}
                   {(d.status === 'active' || d.status === 'paused' || d.status === 'waiting') && (
                     <button className="action-btn" onClick={() => handleCancel(d.gid)} title="Cancelar">✕</button>
+                  )}
+                  {d.status === 'complete' && (
+                    <>
+                      <button
+                        className="action-btn"
+                        onClick={() => handleVerify(d.gid, d.filename)}
+                        disabled={verifying[d.gid]}
+                        title="Verificar integridad"
+                      >
+                        {verifying[d.gid] ? '⏳' : '✓ Verificar'}
+                      </button>
+                      {integrityResults[d.gid] && (
+                        <span className={`integrity-badge ${integrityResults[d.gid].matches_expected === true ? 'match' : integrityResults[d.gid].matches_expected === false ? 'mismatch' : ''}`}>
+                          {integrityResults[d.gid].matches_expected === true ? '✅ MD5 OK' :
+                           integrityResults[d.gid].matches_expected === false ? '❌ MD5 no coincide' :
+                           integrityResults[d.gid].file_exists ? `MD5: ${integrityResults[d.gid].md5.slice(0, 12)}…` : 'Archivo no encontrado'}
+                        </span>
+                      )}
+                    </>
                   )}
                 </div>
               </div>

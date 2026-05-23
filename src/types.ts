@@ -61,6 +61,14 @@ export interface Imagen {
   descripcion: string;
 }
 
+export interface IntegrityResult {
+  md5: string;
+  sha1: string;
+  sha256: string;
+  file_exists: boolean;
+  matches_expected: boolean | null;
+}
+
 export interface Aria2Status {
   running: boolean;
   version: string;

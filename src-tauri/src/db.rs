@@ -196,7 +196,8 @@ impl Database {
 
         let mut sql = String::from(
             "SELECT j.id, j.titulo, j.region, j.anio, j.genero, j.desarrollador,
-                    j.publicador, j.descripcion, j.portada_url,
+                    j.publicador, j.descripcion,
+                    COALESCE((SELECT url FROM imagenes WHERE id_juego = j.id AND tipo = 'cover' LIMIT 1), j.portada_url) as portada_url,
                     p.nombre as plataforma_nombre, p.nombre_corto, j.id_plataforma
              FROM juegos j
              JOIN plataformas p ON j.id_plataforma = p.id
@@ -206,7 +207,8 @@ impl Database {
         let mut param_values: Vec<String> = Vec::new();
 
         if let Some(pid) = plataforma_id {
-            sql.push_str(&format!(" AND j.id_plataforma = {}", pid));
+            param_values.push(pid.to_string());
+            sql.push_str(&format!(" AND j.id_plataforma = ?{}", param_values.len()));
         }
 
         if let Some(ref busqueda_str) = busqueda {
@@ -254,7 +256,8 @@ impl Database {
 
         let juego = conn.query_row(
             "SELECT j.id, j.titulo, j.region, j.anio, j.genero, j.desarrollador,
-                    j.publicador, j.descripcion, j.portada_url,
+                    j.publicador, j.descripcion,
+                    COALESCE((SELECT url FROM imagenes WHERE id_juego = j.id AND tipo = 'cover' LIMIT 1), j.portada_url) as portada_url,
                     p.nombre, p.nombre_corto, j.id_plataforma
              FROM juegos j
              JOIN plataformas p ON j.id_plataforma = p.id
@@ -368,7 +371,7 @@ mod tests {
     fn test_initialize_and_seed() {
         let db = setup_test_db();
         let plataformas = db.get_plataformas().expect("Failed to get plataformas");
-        assert_eq!(plataformas.len(), 2, "Should have 2 platforms (PS2, N64)");
+        assert_eq!(plataformas.len(), 5, "Should have 5 platforms (PS2, N64, GC, PS1, GBA)");
     }
 
     #[test]
@@ -376,7 +379,7 @@ mod tests {
         let db = setup_test_db();
         let juegos = db.get_juegos(None, None).expect("Failed to get juegos");
         assert!(!juegos.is_empty(), "Should have seeded games");
-        assert!(juegos.len() >= 40, "Should have at least 40 games");
+        assert!(juegos.len() >= 64, "Should have at least 64 games");
     }
 
     #[test]

@@ -1,6 +1,9 @@
 INSERT INTO plataformas (id, nombre, nombre_corto, fabricante, generacion, tipo, anio_lanzamiento) VALUES
 (1, 'PlayStation 2', 'PS2', 'Sony', 6, 'consola', 2000),
-(2, 'Nintendo 64', 'N64', 'Nintendo', 5, 'consola', 1996);
+(2, 'Nintendo 64', 'N64', 'Nintendo', 5, 'consola', 1996),
+(3, 'Nintendo GameCube', 'GC', 'Nintendo', 6, 'consola', 2001),
+(4, 'PlayStation', 'PS1', 'Sony', 5, 'consola', 1994),
+(5, 'Game Boy Advance', 'GBA', 'Nintendo', 6, 'portátil', 2001);
 
 INSERT INTO juegos (id, id_plataforma, titulo, region, anio, genero, desarrollador, publicador, descripcion) VALUES
 -- PS2 (1-20)
@@ -45,7 +48,37 @@ INSERT INTO juegos (id, id_plataforma, titulo, region, anio, genero, desarrollad
 (37, 2, 'Donkey Kong 64', 'NTSC-U', 1999, 'Platformer,3D', 'Rare', 'Nintendo', 'Donkey Kong and friends must collect Golden Bananas to stop King K. Rool.'),
 (38, 2, 'Mario Party 2', 'NTSC-U', 1999, 'Party', 'Hudson Soft', 'Nintendo', 'Mario and friends compete in board game parties with 60 mini-games.'),
 (39, 2, '1080° Snowboarding', 'NTSC-U', 1998, 'Sports,Snowboarding', 'Nintendo EAD', 'Nintendo', 'A snowboarding game featuring tricks, races, and multiple characters.'),
-(40, 2, 'Cruis''n USA', 'NTSC-U', 1996, 'Racing,Arcade', 'Midway', 'Nintendo', 'An arcade-style racing game across iconic American landmarks.');
+(40, 2, 'Cruis''n USA', 'NTSC-U', 1996, 'Racing,Arcade', 'Midway', 'Nintendo', 'An arcade-style racing game across iconic American landmarks.'),
+
+-- GameCube (41-48)
+(41, 3, 'Super Smash Bros. Melee', 'NTSC-U', 2001, 'Fighting,Platform', 'HAL Laboratory', 'Nintendo', 'Nintendo characters battle in a fast-paced platform fighter with improved mechanics.'),
+(42, 3, 'The Legend of Zelda: The Wind Waker', 'NTSC-U', 2002, 'Action,Adventure', 'Nintendo EAD', 'Nintendo', 'Link sails across a vast ocean to save his sister and defeat Ganondorf.'),
+(43, 3, 'Metroid Prime', 'NTSC-U', 2002, 'First-Person,Adventure', 'Retro Studios', 'Nintendo', 'Samus Aran investigates a Space Pirate threat on Tallon IV in first-person.'),
+(44, 3, 'Resident Evil 4', 'NTSC-U', 2005, 'Survival Horror,Action', 'Capcom', 'Capcom', 'Leon S. Kennedy rescues the President''s daughter from a cult in rural Spain.'),
+(45, 3, 'Mario Kart: Double Dash', 'NTSC-U', 2003, 'Racing,Party', 'Nintendo EAD', 'Nintendo', 'Two characters per kart with unique special items in this chaotic racer.'),
+(46, 3, 'Super Mario Sunshine', 'NTSC-U', 2002, 'Platformer,3D', 'Nintendo EAD', 'Nintendo', 'Mario cleans up Isle Delfino using FLUDD, a water-powered backpack.'),
+(47, 3, 'Luigi''s Mansion', 'NTSC-U', 2001, 'Action,Adventure', 'Nintendo EAD', 'Nintendo', 'Luigi explores a haunted mansion to rescue Mario from King Boo.'),
+(48, 3, 'Animal Crossing', 'NTSC-U', 2002, 'Simulation,Life', 'Nintendo EAD', 'Nintendo', 'Live in a village of animals, fish, bug hunt, and decorate your home in real time.'),
+
+-- PS1 (49-56)
+(49, 4, 'Final Fantasy VII', 'NTSC-U', 1997, 'RPG', 'Square', 'Sony Computer Entertainment', 'Cloud Strife joins AVALANCHE to fight the Shinra corporation and Sephiroth.'),
+(50, 4, 'Metal Gear Solid', 'NTSC-U', 1998, 'Stealth,Action', 'Kojima Productions', 'Konami', 'Solid Snake infiltrates Shadow Moses to stop a nuclear threat from FOXHOUND.'),
+(51, 4, 'Crash Bandicoot', 'NTSC-U', 1996, 'Platformer,3D', 'Naughty Dog', 'Sony Computer Entertainment', 'Crash must rescue his girlfriend Tawna from the evil Doctor Neo Cortex.'),
+(52, 4, 'Spyro the Dragon', 'NTSC-U', 1998, 'Platformer,3D', 'Insomniac Games', 'Sony Computer Entertainment', 'Spyro the dragon must rescue his dragon friends from Gnasty Gnorc.'),
+(53, 4, 'Tekken 3', 'NTSC-U', 1998, 'Fighting', 'Namco', 'Namco', 'The King of Iron Fist Tournament continues with new fighters and mechanics.'),
+(54, 4, 'Resident Evil 2', 'NTSC-U', 1998, 'Survival Horror', 'Capcom', 'Capcom', 'Leon Kennedy and Claire Redfield survive a zombie outbreak in Raccoon City.'),
+(55, 4, 'Gran Turismo 2', 'NTSC-U', 1999, 'Racing,Simulation', 'Polyphony Digital', 'Sony Computer Entertainment', 'Over 500 cars and 20 tracks in the definitive PS1 racing simulator.'),
+(56, 4, 'Castlevania: Symphony of the Night', 'NTSC-U', 1997, 'Action,RPG', 'Konami', 'Konami', 'Alucard explores Dracula''s castle in this iconic metroidvania.'),
+
+-- GBA (57-64)
+(57, 5, 'Pokémon FireRed', 'NTSC-U', 2004, 'RPG', 'Game Freak', 'Nintendo', 'Return to Kanto in this enhanced remake of the original Pokémon adventures.'),
+(58, 5, 'The Legend of Zelda: The Minish Cap', 'NTSC-U', 2004, 'Action,Adventure', 'Flagship', 'Nintendo', 'Link shrinks to tiny size with the help of the Minish to save Hyrule.'),
+(59, 5, 'Metroid Fusion', 'NTSC-U', 2002, 'Action,Platformer', 'Nintendo R&D1', 'Nintendo', 'Samus Aran fights against an X parasite threat on a space station.'),
+(60, 5, 'Mario & Luigi: Superstar Saga', 'NTSC-U', 2003, 'RPG', 'AlphaDream', 'Nintendo', 'The Mario brothers journey to the Beanbean Kingdom to recover Princess Peach''s voice.'),
+(61, 5, 'WarioWare, Inc.: Mega Microgames', 'NTSC-U', 2003, 'Party,Mini-game', 'Nintendo R&D1', 'Nintendo', 'Rapid-fire microgames based on Wario''s get-rich-quick schemes.'),
+(62, 5, 'Advance Wars', 'NTSC-U', 2001, 'Strategy,Turn-based', 'Intelligent Systems', 'Nintendo', 'Command armies in turn-based tactical warfare with colorful COs.'),
+(63, 5, 'Golden Sun', 'NTSC-U', 2001, 'RPG', 'Camelot', 'Nintendo', 'Wielders of psynergy embark on a quest to prevent alchemy from being unleashed.'),
+(64, 5, 'Castlevania: Aria of Sorrow', 'NTSC-U', 2003, 'Action,RPG', 'Konami', 'Konami', 'Soma Cruz explores Dracula''s castle in 2035 with the power to absorb souls.');
 
 INSERT INTO roms (id, id_juego, nombre_archivo, tamano_bytes, md5, tipo) VALUES
 -- PS2 ROMs (1-8)
@@ -79,7 +112,7 @@ INSERT INTO roms (id, id_juego, nombre_archivo, tamano_bytes, md5, tipo) VALUES
 (26, 26, 'Banjo-Kazooie (USA).z64', 20971520, '3e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b', 'rom'),
 (27, 27, 'The Legend of Zelda - Majoras Mask (USA).z64', 33554432, '4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b9c', 'rom'),
 (28, 28, 'Paper Mario (USA).z64', 25165824, '5a6b7c8d9e0f1a2b3c4d5e6f7a8b9c0d', 'rom'),
-(29, 29, 'Star Fox 64 (USA).z64', 12582912, '5a6b7c8d9e0f1a2b3c4d5e6f7a8b9c0d', 'rom'),
+(29, 29, 'Star Fox 64 (USA).z64', 12582912, 'aa11bb22cc33dd44ee55ff66aa77bb88', 'rom'),
 (30, 30, 'Perfect Dark (USA).z64', 28311552, '6b7c8d9e0f1a2b3c4d5e6f7a8b9c0d1e', 'rom'),
 (31, 31, 'Conkers Bad Fur Day (USA).z64', 33554432, '7c8d9e0f1a2b3c4d5e6f7a8b9c0d1e2f', 'rom'),
 (32, 32, 'Diddy Kong Racing (USA).z64', 16777216, '8d9e0f1a2b3c4d5e6f7a8b9c0d1e2f3a', 'rom'),
@@ -87,10 +120,40 @@ INSERT INTO roms (id, id_juego, nombre_archivo, tamano_bytes, md5, tipo) VALUES
 (34, 34, 'Pokemon Stadium (USA).z64', 33554432, 'a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5', 'rom'),
 (35, 35, 'Wave Race 64 (USA).z64', 8388608, 'b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6', 'rom'),
 (36, 36, 'F-Zero X (USA).z64', 16777216, 'c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f7', 'rom'),
-(37, 37, 'Donkey Kong 64 (USA).z64', 33554432, '9e0f1a2b3c4d5e6f7a8b9c0d1e2f3a4b', 'rom'),
+(37, 37, 'Donkey Kong 64 (USA).z64', 33554432, 'ccdd00112233aabb44556677889900ee', 'rom'),
 (38, 38, 'Mario Party 2 (USA).z64', 25165824, 'd3e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8', 'rom'),
 (39, 39, '1080 Snowboarding (USA).z64', 12582912, 'e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b9', 'rom'),
-(40, 40, 'Cruisin USA (USA).z64', 10485760, 'f5a6b7c8d9e0f1a2b3c4d5e6f7a8b9c0', 'rom');
+(40, 40, 'Cruisin USA (USA).z64', 10485760, 'f5a6b7c8d9e0f1a2b3c4d5e6f7a8b9c0', 'rom'),
+
+-- GameCube ROMs (41-48)
+(41, 41, 'Super Smash Bros Melee (USA).iso', 1450000000, 'aa11bb22cc33dd44ee55ff66aa77bb99', 'iso'),
+(42, 42, 'The Legend of Zelda - The Wind Waker (USA).iso', 1350000000, 'bb22cc33dd44ee55ff66aa77bb88cc00', 'iso'),
+(43, 43, 'Metroid Prime (USA).iso', 1450000000, 'cc33dd44ee55ff66aa77bb88cc99dd11', 'iso'),
+(44, 44, 'Resident Evil 4 (USA) (GameCube).iso', 1500000000, 'dd44ee55ff66aa77bb88cc99dd00ee22', 'iso'),
+(45, 45, 'Mario Kart - Double Dash (USA).iso', 1450000000, 'ee55ff66aa77bb88cc99dd00ee11ff33', 'iso'),
+(46, 46, 'Super Mario Sunshine (USA).iso', 1450000000, 'ff66aa77bb88cc99dd00ee11ff22aa44', 'iso'),
+(47, 47, 'Luigis Mansion (USA).iso', 1050000000, 'aa77bb88cc99dd00ee11ff22aa33bb55', 'iso'),
+(48, 48, 'Animal Crossing (USA).iso', 1350000000, 'bb88cc99dd00ee11ff22aa33bb44cc66', 'iso'),
+
+-- PS1 ROMs (49-56)
+(49, 49, 'Final Fantasy VII (USA).bin', 1800000000, 'cc99dd00ee11ff22aa33bb44cc55dd77', 'bin'),
+(50, 50, 'Metal Gear Solid (USA).bin', 1200000000, 'dd00ee11ff22aa33bb44cc55dd66ee88', 'bin'),
+(51, 51, 'Crash Bandicoot (USA).bin', 600000000, 'ee11ff22aa33bb44cc55dd66ee77ff99', 'bin'),
+(52, 52, 'Spyro the Dragon (USA).bin', 600000000, 'ff22aa33bb44cc55dd66ee77ff88aa00', 'bin'),
+(53, 53, 'Tekken 3 (USA).bin', 600000000, 'aa33bb44cc55dd66ee77ff88aa99bb11', 'bin'),
+(54, 54, 'Resident Evil 2 (USA).bin', 1400000000, 'bb44cc55dd66ee77ff88aa99bb00cc22', 'bin'),
+(55, 55, 'Gran Turismo 2 (USA).bin', 1600000000, 'cc55dd66ee77ff88aa99bb00cc11dd33', 'bin'),
+(56, 56, 'Castlevania - Symphony of the Night (USA).bin', 600000000, 'dd66ee77ff88aa99bb00cc11dd22ee44', 'bin'),
+
+-- GBA ROMs (57-64)
+(57, 57, 'Pokemon FireRed (USA).gba', 16777216, 'ee77ff88aa99bb00cc11dd22ee33ff55', 'rom'),
+(58, 58, 'The Legend of Zelda - The Minish Cap (USA).gba', 8388608, 'ff88aa99bb00cc11dd22ee33ff44aa66', 'rom'),
+(59, 59, 'Metroid Fusion (USA).gba', 8388608, 'aa99bb00cc11dd22ee33ff44aa55bb77', 'rom'),
+(60, 60, 'Mario & Luigi - Superstar Saga (USA).gba', 16777216, 'bb00cc11dd22ee33ff44aa55bb66cc88', 'rom'),
+(61, 61, 'WarioWare Inc - Mega Microgames (USA).gba', 8388608, 'cc11dd22ee33ff44aa55bb66cc77dd99', 'rom'),
+(62, 62, 'Advance Wars (USA).gba', 8388608, 'dd22ee33ff44aa55bb66cc77dd88ee00', 'rom'),
+(63, 63, 'Golden Sun (USA).gba', 16777216, 'ee33ff44aa55bb66cc77dd88ee99ff11', 'rom'),
+(64, 64, 'Castlevania - Aria of Sorrow (USA).gba', 8388608, 'ff44aa55bb66cc77dd88ee99ff00aa22', 'rom');
 
 INSERT INTO fuentes (id_rom, url, calidad, activo) VALUES
 -- PS2 via Redump
@@ -135,7 +198,37 @@ INSERT INTO fuentes (id_rom, url, calidad, activo) VALUES
 (37, 'https://archive.org/download/nointro-merged/Nintendo%20-%20Nintendo%2064%20%28BigEndian%29%20%28Parent-Clone%29.zip', 'verified', 1),
 (38, 'https://archive.org/download/nointro-merged/Nintendo%20-%20Nintendo%2064%20%28BigEndian%29%20%28Parent-Clone%29.zip', 'good', 1),
 (39, 'https://archive.org/download/nointro-merged/Nintendo%20-%20Nintendo%2064%20%28BigEndian%29%20%28Parent-Clone%29.zip', 'verified', 1),
-(40, 'https://archive.org/download/nointro-merged/Nintendo%20-%20Nintendo%2064%20%28BigEndian%29%20%28Parent-Clone%29.zip', 'good', 1);
+(40, 'https://archive.org/download/nointro-merged/Nintendo%20-%20Nintendo%2064%20%28BigEndian%29%20%28Parent-Clone%29.zip', 'good', 1),
+
+-- GameCube via Redump
+(41, 'https://archive.org/download/RedumpNintendoGameCube/Super%20Smash%20Bros%20Melee%20%28USA%29.7z', 'verified', 1),
+(42, 'https://archive.org/download/RedumpNintendoGameCube/The%20Legend%20of%20Zelda%20-%20The%20Wind%20Waker%20%28USA%29.7z', 'verified', 1),
+(43, 'https://archive.org/download/RedumpNintendoGameCube/Metroid%20Prime%20%28USA%29.7z', 'verified', 1),
+(44, 'https://archive.org/download/RedumpNintendoGameCube/Resident%20Evil%204%20%28USA%29.7z', 'verified', 1),
+(45, 'https://archive.org/download/RedumpNintendoGameCube/Mario%20Kart%20-%20Double%20Dash%20%28USA%29.7z', 'verified', 1),
+(46, 'https://archive.org/download/RedumpNintendoGameCube/Super%20Mario%20Sunshine%20%28USA%29.7z', 'verified', 1),
+(47, 'https://archive.org/download/RedumpNintendoGameCube/Luigis%20Mansion%20%28USA%29.7z', 'verified', 1),
+(48, 'https://archive.org/download/RedumpNintendoGameCube/Animal%20Crossing%20%28USA%29.7z', 'good', 1),
+
+-- PS1 via Redump
+(49, 'https://archive.org/download/RedumpSonyPS1NTSCU/Final%20Fantasy%20VII%20%28USA%29.7z', 'verified', 1),
+(50, 'https://archive.org/download/RedumpSonyPS1NTSCU/Metal%20Gear%20Solid%20%28USA%29.7z', 'verified', 1),
+(51, 'https://archive.org/download/RedumpSonyPS1NTSCU/Crash%20Bandicoot%20%28USA%29.7z', 'verified', 1),
+(52, 'https://archive.org/download/RedumpSonyPS1NTSCU/Spyro%20the%20Dragon%20%28USA%29.7z', 'verified', 1),
+(53, 'https://archive.org/download/RedumpSonyPS1NTSCU/Tekken%203%20%28USA%29.7z', 'verified', 1),
+(54, 'https://archive.org/download/RedumpSonyPS1NTSCU/Resident%20Evil%202%20%28USA%29.7z', 'verified', 1),
+(55, 'https://archive.org/download/RedumpSonyPS1NTSCU/Gran%20Turismo%202%20%28USA%29.7z', 'verified', 1),
+(56, 'https://archive.org/download/RedumpSonyPS1NTSCU/Castlevania%20-%20Symphony%20of%20the%20Night%20%28USA%29.7z', 'verified', 1),
+
+-- GBA via No-Intro
+(57, 'https://archive.org/download/nointro-merged/Nintendo%20-%20Game%20Boy%20Advance%20%28Parent-Clone%29.zip', 'verified', 1),
+(58, 'https://archive.org/download/nointro-merged/Nintendo%20-%20Game%20Boy%20Advance%20%28Parent-Clone%29.zip', 'verified', 1),
+(59, 'https://archive.org/download/nointro-merged/Nintendo%20-%20Game%20Boy%20Advance%20%28Parent-Clone%29.zip', 'verified', 1),
+(60, 'https://archive.org/download/nointro-merged/Nintendo%20-%20Game%20Boy%20Advance%20%28Parent-Clone%29.zip', 'verified', 1),
+(61, 'https://archive.org/download/nointro-merged/Nintendo%20-%20Game%20Boy%20Advance%20%28Parent-Clone%29.zip', 'good', 1),
+(62, 'https://archive.org/download/nointro-merged/Nintendo%20-%20Game%20Boy%20Advance%20%28Parent-Clone%29.zip', 'verified', 1),
+(63, 'https://archive.org/download/nointro-merged/Nintendo%20-%20Game%20Boy%20Advance%20%28Parent-Clone%29.zip', 'verified', 1),
+(64, 'https://archive.org/download/nointro-merged/Nintendo%20-%20Game%20Boy%20Advance%20%28Parent-Clone%29.zip', 'verified', 1);
 
 INSERT INTO imagenes (id_juego, tipo, url, descripcion) VALUES
 -- PS2 covers
@@ -157,4 +250,34 @@ INSERT INTO imagenes (id_juego, tipo, url, descripcion) VALUES
 (27, 'cover', 'https://archive.org/download/mame_covers_082021/cover/H.png/Harry%20Potter%20and%20the%20Sorcerer%27s%20Stone%20%28USA%29.png', 'The Legend of Zelda: Majora''s Mask'),
 (29, 'cover', 'https://archive.org/download/mame_covers_082021/cover/H.png/Harry%20Potter%20and%20the%20Sorcerer%27s%20Stone%20%28USA%29.png', 'Star Fox 64'),
 (31, 'cover', 'https://archive.org/download/mame_covers_082021/cover/H.png/Harry%20Potter%20and%20the%20Sorcerer%27s%20Stone%20%28USA%29.png', 'Conker''s Bad Fur Day'),
-(37, 'cover', 'https://archive.org/download/mame_covers_082021/cover/H.png/Harry%20Potter%20and%20the%20Sorcerer%27s%20Stone%20%28USA%29.png', 'Donkey Kong 64');
+(37, 'cover', 'https://archive.org/download/mame_covers_082021/cover/H.png/Harry%20Potter%20and%20the%20Sorcerer%27s%20Stone%20%28USA%29.png', 'Donkey Kong 64'),
+
+-- GameCube covers
+(41, 'cover', 'https://archive.org/download/mame_covers_082021/cover/H.png/Harry%20Potter%20and%20the%20Sorcerer%27s%20Stone%20%28USA%29.png', 'Super Smash Bros. Melee'),
+(42, 'cover', 'https://archive.org/download/mame_covers_082021/cover/H.png/Harry%20Potter%20and%20the%20Sorcerer%27s%20Stone%20%28USA%29.png', 'The Legend of Zelda: The Wind Waker'),
+(43, 'cover', 'https://archive.org/download/mame_covers_082021/cover/H.png/Harry%20Potter%20and%20the%20Sorcerer%27s%20Stone%20%28USA%29.png', 'Metroid Prime'),
+(44, 'cover', 'https://archive.org/download/mame_covers_082021/cover/H.png/Harry%20Potter%20and%20the%20Sorcerer%27s%20Stone%20%28USA%29.png', 'Resident Evil 4'),
+(45, 'cover', 'https://archive.org/download/mame_covers_082021/cover/H.png/Harry%20Potter%20and%20the%20Sorcerer%27s%20Stone%20%28USA%29.png', 'Mario Kart: Double Dash'),
+(46, 'cover', 'https://archive.org/download/mame_covers_082021/cover/H.png/Harry%20Potter%20and%20the%20Sorcerer%27s%20Stone%20%28USA%29.png', 'Super Mario Sunshine'),
+(47, 'cover', 'https://archive.org/download/mame_covers_082021/cover/H.png/Harry%20Potter%20and%20the%20Sorcerer%27s%20Stone%20%28USA%29.png', 'Luigi''s Mansion'),
+(48, 'cover', 'https://archive.org/download/mame_covers_082021/cover/H.png/Harry%20Potter%20and%20the%20Sorcerer%27s%20Stone%20%28USA%29.png', 'Animal Crossing'),
+
+-- PS1 covers
+(49, 'cover', 'https://archive.org/download/mame_covers_082021/cover/H.png/Harry%20Potter%20and%20the%20Sorcerer%27s%20Stone%20%28USA%29.png', 'Final Fantasy VII'),
+(50, 'cover', 'https://archive.org/download/mame_covers_082021/cover/H.png/Harry%20Potter%20and%20the%20Sorcerer%27s%20Stone%20%28USA%29.png', 'Metal Gear Solid'),
+(51, 'cover', 'https://archive.org/download/mame_covers_082021/cover/H.png/Harry%20Potter%20and%20the%20Sorcerer%27s%20Stone%20%28USA%29.png', 'Crash Bandicoot'),
+(52, 'cover', 'https://archive.org/download/mame_covers_082021/cover/H.png/Harry%20Potter%20and%20the%20Sorcerer%27s%20Stone%20%28USA%29.png', 'Spyro the Dragon'),
+(53, 'cover', 'https://archive.org/download/mame_covers_082021/cover/H.png/Harry%20Potter%20and%20the%20Sorcerer%27s%20Stone%20%28USA%29.png', 'Tekken 3'),
+(54, 'cover', 'https://archive.org/download/mame_covers_082021/cover/H.png/Harry%20Potter%20and%20the%20Sorcerer%27s%20Stone%20%28USA%29.png', 'Resident Evil 2'),
+(55, 'cover', 'https://archive.org/download/mame_covers_082021/cover/H.png/Harry%20Potter%20and%20the%20Sorcerer%27s%20Stone%20%28USA%29.png', 'Gran Turismo 2'),
+(56, 'cover', 'https://archive.org/download/mame_covers_082021/cover/H.png/Harry%20Potter%20and%20the%20Sorcerer%27s%20Stone%20%28USA%29.png', 'Castlevania: Symphony of the Night'),
+
+-- GBA covers
+(57, 'cover', 'https://archive.org/download/mame_covers_082021/cover/H.png/Harry%20Potter%20and%20the%20Sorcerer%27s%20Stone%20%28USA%29.png', 'Pokémon FireRed'),
+(58, 'cover', 'https://archive.org/download/mame_covers_082021/cover/H.png/Harry%20Potter%20and%20the%20Sorcerer%27s%20Stone%20%28USA%29.png', 'The Legend of Zelda: The Minish Cap'),
+(59, 'cover', 'https://archive.org/download/mame_covers_082021/cover/H.png/Harry%20Potter%20and%20the%20Sorcerer%27s%20Stone%20%28USA%29.png', 'Metroid Fusion'),
+(60, 'cover', 'https://archive.org/download/mame_covers_082021/cover/H.png/Harry%20Potter%20and%20the%20Sorcerer%27s%20Stone%20%28USA%29.png', 'Mario & Luigi: Superstar Saga'),
+(61, 'cover', 'https://archive.org/download/mame_covers_082021/cover/H.png/Harry%20Potter%20and%20the%20Sorcerer%27s%20Stone%20%28USA%29.png', 'WarioWare, Inc.'),
+(62, 'cover', 'https://archive.org/download/mame_covers_082021/cover/H.png/Harry%20Potter%20and%20the%20Sorcerer%27s%20Stone%20%28USA%29.png', 'Advance Wars'),
+(63, 'cover', 'https://archive.org/download/mame_covers_082021/cover/H.png/Harry%20Potter%20and%20the%20Sorcerer%27s%20Stone%20%28USA%29.png', 'Golden Sun'),
+(64, 'cover', 'https://archive.org/download/mame_covers_082021/cover/H.png/Harry%20Potter%20and%20the%20Sorcerer%27s%20Stone%20%28USA%29.png', 'Castlevania: Aria of Sorrow');

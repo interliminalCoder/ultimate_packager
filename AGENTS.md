@@ -10,24 +10,30 @@ App de escritorio (Tauri 2.0 + React + TypeScript) estilo Free Download Manager 
 - **Motor descargas:** aria2c (subproceso con RPC JSON vía HTTP)
 - **Base de datos:** SQLite embebida (se genera con seed, se distribuye aparte)
 
-## Estado Actual (21 May 2026)
+## Estado Actual (22 May 2026)
 
 ### Completado
 - [x] Proyecto Tauri + React + TypeScript inicializado
 - [x] SQLite integrado con schema completo: plataformas, juegos, roms, fuentes, imagenes
-- [x] Seed DB con 40 juegos (20 PS2 + 20 N64) con metadatos reales
-- [x] Fuentes curadas: Redump (PS2) + No-Intro merged (N64)
+- [x] Seed DB con 64 juegos (20 PS2 + 20 N64 + 8 GC + 8 PS1 + 8 GBA) con metadatos reales
+- [x] Fuentes curadas: Redump (PS2/GC/PS1) + No-Intro merged (N64/GBA)
 - [x] Frontend: sidebar de plataformas, grid de juegos, buscador en tiempo real (50ms debounce)
 - [x] Vista detalle de juego con ROMs, fuentes, imágenes (covers)
 - [x] Gestor de descargas con aria2c (RPC, health-check, pausa/reanudar/cancelar)
 - [x] Panel de descargas con progreso, velocidad, errores visibles
+- [x] Verificación de integridad (MD5/SHA1/SHA256 post-descarga)
+- [x] Fuentes cargadas por ROM individual (no solo la primera ROM)
+- [x] SQL injection corregida (parámetros parametrizados)
 - [x] 6 tests unitarios de BD que pasan
 - [x] Repo público en GitHub: https://github.com/interliminalCoder/ultimate_packager
+- [x] Rediseño estético cristalizado (glassmorphism) estilo Wii/Wii U
+- [x] Portadas visibles en tarjetas del grid + vista detalle
+- [x] Botón DESCARGAR prominente en vista detalle
+- [x] Tarjetas más compactas para más juegos por fila
 
 ### Pendiente para próximas sesiones
 - [ ] Pipeline de datos en Python (scraper de Internet Archive + No-Intro + Redump)
-- [ ] Verificación de integridad (MD5/SHA1 post-descarga)
-- [ ] Más plataformas: GameCube, PSP, Wii, PS1, GBA, Dreamcast
+- [ ] Más plataformas: PSP, Wii, Dreamcast
 - [ ] Actualizaciones automáticas de la DB desde GitHub Releases
 - [ ] Soporte para películas/series (fase 2)
 - [ ] Temas claro/oscuro

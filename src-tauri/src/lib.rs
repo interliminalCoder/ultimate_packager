@@ -2,7 +2,7 @@ mod db;
 mod downloader;
 
 use db::Database;
-use downloader::{Aria2Manager, Aria2Process, Aria2Status};
+use downloader::{Aria2Manager, Aria2Process, Aria2Status, IntegrityResult};
 use std::sync::Mutex;
 use tauri::{Manager, State};
 
@@ -93,6 +93,14 @@ fn get_active_downloads(state: State<AppState>) -> Vec<downloader::DownloadInfo>
     state.aria2.get_active_downloads()
 }
 
+#[tauri::command]
+fn verify_integrity(
+    path: String,
+    expected_md5: Option<String>,
+) -> Result<IntegrityResult, String> {
+    downloader::verify_file_integrity(&path, expected_md5.as_deref())
+}
+
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     tauri::Builder::default()
@@ -151,6 +159,7 @@ pub fn run() {
             resume_download,
             cancel_download,
             get_active_downloads,
+            verify_integrity,
         ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");
